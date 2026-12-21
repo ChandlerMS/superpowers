@@ -101,3 +101,11 @@ For assigned work covered by the project owner's standing release authorization,
 For assigned changes, the owner's standing approval replaces any routine manual deploy or ship confirmation. Apply this in new, resumed and remote chats. A direct “deploy now” instruction takes the next safe opening on that target. It never preempts an active release. Otherwise ship automatically when the mission is next and ready, even without a separate green light. Silence does not lift an explicit hold.
 
 At readiness and release handoff, Hive Lord checks the register and grants one ready mission per free target, urgent requests first and then queue order within each priority. Record the mission, owner, target and revision. Notify the originating Astra chat and team. The recorded grant is sufficient without a separate acceptance round. The owning chat verifies the grant and current revision, pushes to GitHub, ships once through the normal pipeline, verifies the live result and releases the slot to the next ready mission. Reuse existing CI. Preserve writer locks, mandatory checks and reviews, explicit holds, and review-only or preview-only scope. Report blocked handoffs. No new schedules or background monitoring.
+
+## Concurrent deployments by explicit request
+
+Follow the Codex deployment queue by default. When Hive Commander explicitly tells a chat to deploy concurrently, that instruction overrides the one-at-a-time queue for the releases covered by the request. Codex coordinates parallel grants with Hive Lord, records each owner, target and revision, and verifies each deployment separately. Preserve writer locks, explicit holds, mandatory reviews, checks and platform controls. Isolate conflicting operations and queue only steps that cannot safely overlap. "Deploy now" alone requests priority in the queue. Resume normal queue order after the authorized releases.
+
+## Automation bots
+
+In all existing, resumed, new and remote projects and chats, whenever automation requires a bot, Codex must work with Hive Lord to check for duplicates and build or adapt a bot for that purpose. Define its permissions, scope, tests and handoff. Claude Code Coordinator routes bounded work to Claude. Report results to the originating Codex chat. Keep bots mission-only with no unsolicited work or schedules.
