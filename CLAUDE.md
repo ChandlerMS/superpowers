@@ -87,7 +87,7 @@ Before proposing changes to skill design, workflow philosophy, or architecture, 
 
 ## Coordinated GitHub delivery
 
-For missions assigned through Codex (Astra), the originating Codex chat owns intake, integration and release. Use one mission ID per outcome. Check the shared mission register with Hive Lord and Claude Code Mission Team before edits. Confirm the owner, repository, checkout, branch, file scope, checks and release target. Link duplicates, isolate concurrent writers, reserve shared resources and queue conflicts. Require an effective writer guard. When hosts cannot share locks, use isolated branches and confirmed exclusive coordination across hosts. Stay read-only on unresolved conflicts. Never clear another writer's locks.
+For missions assigned through Codex (Astra), the originating Codex chat owns intake, integration and release. Use one mission ID per outcome. Check the shared mission register with Hive Lord and Claude Code Mission Team before edits. Confirm the owner, repository, checkout, branch, file scope, checks and release target. Link duplicates, isolate concurrent writers, reserve shared resources and queue only conflicting steps. Require an effective writer guard. When hosts cannot share locks, use isolated branches and confirmed exclusive coordination across hosts. Stay read-only on unresolved conflicts. Never clear another writer's locks.
 
 Claude Code Coordinator assigns bounded work to Claude. Claude, Hive Lord and Grok Bot workers return a sanitized completion report immediately through the available mission channel to the originating Astra chat and team. Include mission ID, branch, files, revision or patch, tests, remaining blockers and release status. Verify receipt. If direct delivery is unavailable, return the report to the caller and flag the missing handoff. Never claim delivery from a draft or launch a second release.
 
@@ -96,15 +96,11 @@ Astra owns a single release per verified revision. For every completed change, i
 For assigned work covered by the project owner's standing release authorization, complete the GitHub push and deployment without requesting routine confirmation again. Keep the originating Codex turn responsible through verification. For work without a deployment, push suitable versioned changes and report the remote commit. Do not invent destinations or publish private artifacts.
 
 
-## Automatic release queue
+## Automatic release coordination
 
 For assigned changes, the owner's standing approval replaces any routine manual deploy or ship confirmation. Apply this in new, resumed and remote chats. A direct “deploy now” instruction takes the next safe opening on that target. It never preempts an active release. Otherwise ship automatically when the mission is next and ready, even without a separate green light. Silence does not lift an explicit hold.
 
-At readiness and release handoff, Hive Lord checks the register and grants one ready mission per free target, urgent requests first and then queue order within each priority. Record the mission, owner, target and revision. Notify the originating Astra chat and team. The recorded grant is sufficient without a separate acceptance round. The owning chat verifies the grant and current revision, pushes to GitHub, ships once through the normal pipeline, verifies the live result and releases the slot to the next ready mission. Reuse existing CI. Preserve writer locks, mandatory checks and reviews, explicit holds, and review-only or preview-only scope. Report blocked handoffs. No new schedules or background monitoring.
-
-## Concurrent deployments by explicit request
-
-Follow the Codex deployment queue by default. When Hive Commander explicitly tells a chat to deploy concurrently, that instruction overrides the one-at-a-time queue for the releases covered by the request. Codex coordinates parallel grants with Hive Lord, records each owner, target and revision, and verifies each deployment separately. Preserve writer locks, explicit holds, mandatory reviews, checks and platform controls. Isolate conflicting operations and queue only steps that cannot safely overlap. "Deploy now" alone requests priority in the queue. Resume normal queue order after the authorized releases.
+At readiness, Hive Lord grants all compatible releases in parallel. Notify the originating Astra chat and team. Ship automatically on the recorded grant, verify each live result and release its reservation. No background monitoring or new schedules.
 
 ## Automation bots
 
@@ -121,3 +117,7 @@ Use this browser order for every browser task across existing, resumed and new c
 5. As the final fallback, verify the approved secondary Chrome profile (Profile 11) before use.
 
 Use only these options. Never create profiles or use Guest or Incognito. Keep credentials and session data on their original host. Check whether a previous action succeeded before repeating it. Respect access limits. If all options fail, report the blocker and continue independent work.
+
+## Concurrent deployments by default
+
+Simultaneous deployment is the default for all ready, independent releases across existing, resumed and future projects, chats, missions and tasks, local and remote. No separate concurrency request is needed. This supersedes older serial-by-default rules. Codex coordinates parallel grants with Hive Lord and records each owner, target and revision. Queue only conflicting steps or dependencies, urgent first then ready order. Never preempt active work. Preserve writer locks, explicit holds, review-only scope, mandatory reviews, checks and platform controls. Push to confirmed GitHub, ship each revision once via normal CI, verify each live result separately and report to Astra and the team. Never revive completed or paused work.
